@@ -13,6 +13,7 @@ The planner assumes Dash knows nothing about your company yet. Every prompt it w
 ## What you get
 
 - **A ranked plan:** the 5 agents to start first and why.
+- **A shared principles skill:** one block that sets the rules every agent follows, pasted once.
 - **One clean copy-paste block per agent:** channel agents, tune-ups for agents you already run, email agents for shared inboxes, and a personal desk anyone can paste in a direct message with Dash.
 - **Coverage:** every channel and inbox it found, with what happens to it (own agent, read by another agent, focused agent under an orchestrator, or left out and why).
 - **How it was built:** what it read, what it could not read, and who can grant access.
@@ -23,7 +24,9 @@ It writes the document in the tool you already use most: an online document, an 
 
 The agents it sets up share a few principles (full list in `reference/principles.md`):
 
-- **Principles and stakes over rules.** Each agent knows what is at stake, not just a checklist.
+- **Principles and stakes over rules.** Each agent knows what is at stake, not just a checklist, and ranks its work by stakes.
+- **Owners by role, not name.** Each run it looks up who holds the role today, so it survives people changing jobs.
+- **One shared principles skill.** The first block creates it. Every agent loads it first and runs on its own learning skill that can move to another team.
 - **Looks everywhere the work lives,** with today's tools as examples, and adds new sources as they appear.
 - **Does the work.** Drafts, research and tracker updates are done before anyone is asked.
 - **Gets better every run.** A learning log, a new idea each run, and specific asks for missing context.

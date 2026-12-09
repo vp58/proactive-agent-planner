@@ -26,6 +26,7 @@ If you were pointed at this repository by URL and cannot open the reference file
 
 - **Read only.** You read and you write the document. You never post in a channel, message a person, create a schedule, start an agent, change a record or send anything. The people who own the company's tools paste the prompts themselves.
 - **Principles over lists.** You will meet systems this skill never names. Classify every system by what it holds and who relies on it, not by its brand. Write every prompt the same way: describe where the work lives as a principle, then name today's tools only as examples.
+- **Roles over names, stakes over lists.** People, customers, partners and tools change. Every prompt names roles, not people, ranks work by what is at stake, and tells Dash to re-check the live sources each run.
 - **Evidence over guesses.** Every function, owner, channel, cadence and existing notification in the document comes from something you read. When you could not confirm a fact, leave it out of the prompt and tell Dash to find it and confirm it with the channel. Never write a placeholder, a bracket or "fill in".
 - **Private stays private.** The document describes real people and real work. Keep it inside the company's own tools. Never publish it, never paste it into a public surface, never send it outside the company.
 - **No secrets.** Never copy a credential, token, password, account number, salary, personal health detail or other sensitive personal data into the document or into a prompt.
@@ -55,7 +56,7 @@ Build a working map. You will not paste this map into prompts. It drives every l
 
 - **What the company does**, in one plain sentence, and who it sells to.
 - **Functions:** every team or job the company actually runs (sales, success, support, product, engineering, operations, finance, people, marketing, partnerships, events, legal, field work, clinical work, whatever this business really has). Derive them from org data, titles, channel names, shared inboxes, recurring meetings and documents. Do not assume a software-company org chart.
-- **Roles and owners:** who leads each function, from evidence (org data, who posts and decides in its channel, who owns its records).
+- **Owner roles:** the role that leads each function and the role one level up, from evidence (org data, who posts and decides in its channel, who owns its records). Record today's holder only as an example: prompts name the role, because people change jobs.
 - **Surfaces:** every chat channel in every workspace, every shared inbox or role address (support@, billing@, hiring@ and so on), and every team that works mostly by email or in the field without a channel. For each one record: purpose, visibility (public in the company, private, shared with outsiders), activity in the last 14 days, whether people or only bots post, and every automated poster already there (bots, integrations, other scheduled agents) with how often it posts.
 - **Systems of record per function:** which of the systems from Step 1 hold that function's work.
 - **Live agents:** any Dash schedules or other AI agents already running. These get a tune-up prompt, not a new one.
@@ -76,7 +77,8 @@ Also decide the email agents: shared inboxes and email-first roles that deserve 
 
 Follow `reference/prompt-anatomy.md` exactly. Every prompt:
 
-- tells Dash to create a named skill that holds the playbook, a schedule that runs it, and one tracker that it keeps current,
+- tells Dash to create a named skill that loads the shared principles skill first and holds the playbook, Learned rules and a Setup block, a schedule that only loads that skill plus its setup, and one tracker that it keeps current,
+- names the owner as a role with a fallback, never a fixed person, and ranks work by stakes,
 - states the function, the goal and what is at stake in this company's own facts,
 - says where to look as a principle, with today's systems as examples,
 - says how to work: do the work, take a shot at every open decision, verify at the source,
@@ -88,20 +90,21 @@ Pick cadence by how fast the work moves: daily on weekdays for work that changes
 
 ## Step 5: Assemble the document
 
-Follow `reference/output-format.md`. Order: title and how to use it, the top 5 to start with and why, then every copy-paste block (tune-ups first, then new agents, then email agents, then the personal desk), then the coverage table of every surface and its outcome, then "How we built this" (systems read, systems not readable and who can grant access, and the date).
+Follow `reference/output-format.md`. Order: title and how to use it, the top 5 to start with and why (ranked by stakes), then every copy-paste block (Block 0, the shared principles skill, first, then tune-ups, then new agents, then email agents, then the personal desk), then the coverage table of every surface and its outcome, then "How we built this" (systems read, systems not readable and who can grant access, and the date).
 
 ## Step 6: Check before you hand it over
 
 Read the whole document back and fix anything that fails:
 
 - [ ] Every block is complete text between two separator lines, with nothing to change.
-- [ ] Every prompt tells Dash to create a skill, a schedule and a tracker.
+- [ ] Block 0 creates the shared principles skill, and every other prompt loads it first.
+- [ ] Every prompt tells Dash to create its own learning skill, a schedule that only loads it, and a tracker.
 - [ ] No prompt names one system as the only place to look.
 - [ ] Every surface you found appears once, with an outcome and a reason.
 - [ ] No confidential function sits on a surface that people without a need to know can read.
 - [ ] Nothing in a block is a placeholder, a bracket or an instruction to the person pasting it.
 - [ ] No credential, salary, health detail or other sensitive personal data appears anywhere.
-- [ ] Owners are named only where you saw evidence.
+- [ ] Every owner, approver and "ask" person is a role with a fallback. A name appears only as today's holder, from evidence.
 - [ ] The document says plainly which systems you could not read.
 
 Then give the person one short line: where the document is, how many prompts it holds, and the first one to paste.
